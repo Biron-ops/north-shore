@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NORTH SHORE · Escuela de Surf en Villa Gesell</title>
+  <meta name="description" content="Clases de surf para todas las edades en Villa Gesell. 1 h 30 con equipo completo e instructores certificados. Cursos de iniciación de 3 días. Tu hogar de mar.">
+  <meta property="og:title" content="NORTH SHORE · Escuela de Surf en Villa Gesell">
+  <meta property="og:description" content="Una familia distinta cada verano. Aprendemos a surfear y a cuidar el mar.">
+  <meta property="og:image" content="assets/img/familia.webp">
+  <meta name="theme-color" content="#0b3b52">
+  <link rel="icon" href="assets/icono.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat+Brush&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/v/f_0001.webp">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="North Shore, inicio">
+    <img src="assets/logo.webp" alt="North Shore Escuela de Surf" class="marca-logo" width="52" height="52">
+    <span class="marca-texto">North Shore</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#clases">Clases</a>
+    <a href="#curso">Curso</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#contacto" class="menu-cta">Reservá tu clase</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- APERTURA: el video avanza con el scroll -->
+  <section id="inicio" class="cine" style="--altura: 460vh">
+    <div class="cine-palco">
+      <canvas class="cine-fondo" aria-hidden="true"></canvas>
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-vineta"></div>
+
+      <div class="momento" data-de="0" data-ate="0.3">
+        <div class="painel painel--vidrio">
+          <span class="nota">Escuela de Surf · Villa Gesell</span>
+          <h1>Bienvenidos a tu <em>hogar de mar</em></h1>
+          <p class="apoyo">No somos una escuelita de surf más.</p>
+        </div>
+      </div>
+      <div class="momento momento--derecha" data-de="0.36" data-ate="0.66">
+        <div class="painel painel--vidrio">
+          <p class="destaque">Una familia distinta cada verano.</p>
+          <p class="apoyo">Y muchos que vuelven, porque acá se sienten en casa.</p>
+        </div>
+      </div>
+      <div class="momento" data-de="0.72" data-ate="1">
+        <div class="painel painel--vidrio">
+          <p class="destaque">Aprendemos a surfear. Y a cuidar el mar.</p>
+          <a href="#clases" class="boton">Ver clases</a>
+        </div>
+      </div>
+
+      <div class="cine-pista" aria-hidden="true"><span></span>scroll</div>
+    </div>
+  </section>
+
+  <svg class="ola ola--arena" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120 34 240 50 360 38S600 40 720 34s240 16 360 34 240 22 360 0v54H0Z"/></svg>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="seccion seccion--arena">
+    <div class="grilla grilla--dos">
+      <div class="painel revelar">
+        <span class="rotulo">01 · Nosotros</span>
+        <h2>Una familia de mar</h2>
+        <p>No somos una escuelita de surf normal. Nuestra idea es simple: cada verano se arma una familia distinta, y muchos de los que pasan por acá vuelven al lugar que llamamos <strong>hogar de mar</strong>.</p>
+        <p>Aprendemos a surfear, pero también aprendemos a preservar y cuidar el medio ambiente y a cada integrante del grupo. Nadie entra al agua solo.</p>
+        <div class="franjas" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="collage revelar">
+        <figure class="foto foto--grande"><img src="assets/img/familia.webp" alt="Alumnos e instructores de North Shore saludando frente a la escuela" loading="lazy" width="1024" height="1024"></figure>
+        <figure class="foto foto--chica"><img src="assets/img/cartel-mosaico.webp" alt="Cartel en mosaico de North Shore junto a las tablas" loading="lazy" width="1024" height="1024"></figure>
+        <span class="garabato">la familia del verano ✌</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span>Surf ✺ Familia ✺ Mar ✺ Villa Gesell ✺ Todas las edades ✺ Hogar de mar ✺ </span><span>Surf ✺ Familia ✺ Mar ✺ Villa Gesell ✺ Todas las edades ✺ Hogar de mar ✺ </span></div></div>
+
+  <!-- CLASES -->
+  <section id="clases" class="seccion seccion--arena">
+    <div class="grilla grilla--dos grilla--invertida">
+      <div class="collage collage--clases revelar">
+        <figure class="foto foto--grande"><img src="assets/img/empujando.webp" alt="Instructor acompañando a un chico que se para en la tabla" loading="lazy" width="1124" height="1369"></figure>
+        <figure class="foto foto--chica"><img src="assets/img/instructor-nene.webp" alt="Instructor y alumno con su tabla en la orilla" loading="lazy" width="1125" height="1382"></figure>
+      </div>
+      <div class="painel revelar">
+        <span class="rotulo">02 · Clases</span>
+        <h2>Clases para todas las edades</h2>
+        <p>Cada clase dura <strong>una hora y media</strong>, con instructores certificados al lado tuyo todo el tiempo.</p>
+
+        <div class="reloj" role="img" aria-label="30 minutos en la arena y 60 minutos en el agua">
+          <div class="reloj-tramo reloj-tramo--arena"><b>30'</b><span>en la arena</span></div>
+          <div class="reloj-tramo reloj-tramo--agua"><b>60'</b><span>dentro del agua</span></div>
+        </div>
+        <p class="chico">En la arena: entrada en calor, técnica y teoría. Después, al agua.</p>
+
+        <h3>Incluye equipo completo</h3>
+        <ul class="incluye">
+          <li><span>🏄</span>Tabla</li>
+          <li><span>🤿</span>Traje largo</li>
+          <li><span>🤙</span>Instrucción personalizada toda la clase</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <svg class="ola ola--oceano" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56c140-30 260-40 380-22s220 52 360 50 260-48 400-52 200 20 300 34v54H0Z"/></svg>
+
+  <!-- CURSO -->
+  <section id="curso" class="seccion seccion--oceano">
+    <img class="arte arte--derecha" src="assets/img/aereo-chico.webp" alt="" loading="lazy">
+    <div class="grilla">
+      <div class="painel painel--oscuro curso revelar">
+        <span class="rotulo">03 · Curso</span>
+        <h2>Curso de Iniciación al Surf <span class="sello">3 días</span></h2>
+        <p>Ideal para quienes quieren dar un paso más. Tres días para entender el mar y avanzar con seguridad.</p>
+        <ol class="pilares">
+          <li><b>Lectura del mar</b><span>Corrientes, series y por dónde entrar.</span></li>
+          <li><b>Seguridad</b><span>Cuidarte a vos y a los que surfean con vos.</span></li>
+          <li><b>Técnica</b><span>Remada, parada y postura sobre la tabla.</span></li>
+          <li><b>Progresión</b><span>De la espuma a tus primeras olas.</span></li>
+        </ol>
+        <a href="#contacto" class="boton boton--sol">Quiero hacer el curso</a>
+      </div>
+    </div>
+  </section>
+
+  <svg class="ola ola--desde-oceano" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v58c-120 30-240 44-360 30S840 30 720 30 480 76 360 82 120 60 0 40Z"/></svg>
+
+  <!-- CUIDAR EL MAR -->
+  <section id="mar" class="seccion seccion--cielo">
+    <div class="grilla grilla--dos">
+      <div class="painel revelar">
+        <span class="rotulo">04 · Cuidamos el mar</span>
+        <h2>El mar nos enseña. Nosotros lo cuidamos.</h2>
+        <p>Surfear es también aprender a convivir con la playa. Por eso en cada clase hablamos de cuidar el ambiente, de dejar la playa mejor de lo que la encontramos y de respetar a cada persona que comparte el agua.</p>
+        <p class="garabato garabato--suelto">el mar es de todos 🌊</p>
+      </div>
+      <figure class="ventana revelar">
+        <img src="assets/img/ventana-ola.webp" alt="Surfista en una ola vista desde la carpa de la playa" loading="lazy" width="1100" height="1395">
+      </figure>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="seccion seccion--arena seccion--galeria">
+    <div class="painel painel--cabecera revelar">
+      <span class="rotulo">05 · Temporada</span>
+      <h2>Así se vive un verano en North Shore</h2>
+    </div>
+    <div class="galeria">
+      <figure class="foto revelar"><img src="assets/img/aereo-chica.webp" alt="Alumna haciendo una maniobra en la ola" loading="lazy" width="1125" height="1273"></figure>
+      <figure class="foto revelar"><img src="assets/img/caminando.webp" alt="Dos surfistas caminando con sus tablas por la arena" loading="lazy" width="1024" height="1024"></figure>
+      <figure class="foto revelar"><img src="assets/img/choque-manos.webp" alt="Dos alumnas chocando las manos al salir del agua" loading="lazy" width="1124" height="1357"></figure>
+      <figure class="foto revelar"><img src="assets/img/saliendo.webp" alt="Grupo bajando de la escuela de surf hacia la playa" loading="lazy" width="1024" height="1024"></figure>
+    </div>
+  </section>
+
+  <svg class="ola ola--oceano" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c160-40 300-50 440-26s260 48 400 40 240-50 380-56 160 14 220 26v66H0Z"/></svg>
+
+  <!-- TIENDA -->
+  <section id="tienda" class="seccion seccion--oceano">
+    <div class="grilla grilla--dos">
+      <div class="painel painel--oscuro revelar">
+        <span class="rotulo">06 · Surf shop</span>
+        <h2>También nos encontrás en <em>North.Shore Store</em></h2>
+        <p>Surf shop unisex en Villa Gesell. Leashes, grips, quillas y todo lo que necesitás para tu próxima sesión, en el mismo lugar donde aprendés.</p>
+        <a class="boton boton--sol" href="https://www.instagram.com/north.shorestore/" target="_blank" rel="noopener">Ver la tienda en Instagram</a>
+      </div>
+      <div class="tienda-medios revelar">
+        <div class="telefono">
+          <video src="assets/video/tienda.mp4" poster="assets/video/tienda.webp" muted loop playsinline preload="none" aria-label="Recorrido por la tienda North Shore"></video>
+        </div>
+        <figure class="foto foto--interior"><img src="assets/img/interior.webp" alt="Interior de la escuela con tablas, trajes y vista al mar" loading="lazy" width="1024" height="1024"></figure>
+      </div>
+    </div>
+  </section>
+
+  <svg class="ola ola--desde-oceano" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v40c-140 36-280 50-420 34S760 22 620 26 340 80 200 80 60 60 0 50Z"/></svg>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="seccion seccion--arena seccion--contacto">
+    <div class="painel painel--contacto revelar">
+      <img src="assets/logo.webp" alt="" class="contacto-logo" width="140" height="140" loading="lazy">
+      <span class="rotulo">07 · Te esperamos</span>
+      <h2>Vení a conocer tu hogar de mar</h2>
+      <p>Te esperamos en North Shore, en la playa de Villa Gesell. Escribinos y armamos tu clase o tu curso.</p>
+      <div class="acciones">
+        <a class="boton boton--ig" href="https://ig.me/m/north.shore_" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
+          Escribinos por Instagram
+        </a>
+        <a class="boton boton--wa" data-whats target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie-interior">
+    <img src="assets/logo.webp" alt="North Shore" class="pie-logo" width="64" height="64" loading="lazy">
+    <div>
+      <strong>North Shore · Escuela de Surf</strong>
+      <span>Villa Gesell, Buenos Aires</span>
+    </div>
+    <nav class="pie-redes" aria-label="Redes">
+      <a href="https://www.instagram.com/north.shore_/" target="_blank" rel="noopener">@north.shore_</a>
+      <a href="https://www.instagram.com/north.shorestore/" target="_blank" rel="noopener">@north.shorestore</a>
+    </nav>
+    <span class="pie-copy">© <span data-ano></span> North Shore</span>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
