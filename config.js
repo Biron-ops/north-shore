@@ -10,8 +10,8 @@ window.SITE = {
   },
 
   frames: {
-    total: 150,
-    desktop: "assets/frames/v/f_{n}.webp",
-    mobile: "assets/frames/v/f_{n}.webp",
+    total: 206,
+    desktop: "assets/frames/v2/f_{n}.webp",
+    mobile: "assets/frames/v2/f_{n}.webp",
   },
 };

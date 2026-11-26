@@ -49,12 +49,19 @@
       cx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
     };
 
-    function dibujar(i, forzar) {
-      const j = masCercano(i);
-      if (j < 0 || (j === dibujado && !forzar)) return;
+    // Fundido entre cuadros vecinos: el movimiento se ve continuo aunque haya pocos cuadros
+    function dibujar(pos, forzar) {
+      const base = Math.floor(pos), frac = Math.round((pos - base) * 6) / 6;
+      const j = masCercano(base);
+      if (j < 0) return;
+      const sig = j === base && frac > 0 && listo(base + 1) ? base + 1 : -1;
+      const clave = j + (sig >= 0 ? frac : 0);
+      if (clave === dibujado && !forzar) return;
+      ctx.globalAlpha = 1;
       cubrir(canvas, ctx, cuadros[j]);
-      if (fctx && fondo.offsetParent !== null) cubrir(fondo, fctx, cuadros[j]);
-      dibujado = j;
+      if (sig >= 0) { ctx.globalAlpha = frac; cubrir(canvas, ctx, cuadros[sig]); ctx.globalAlpha = 1; }
+      if (fctx && fondo.offsetParent !== null) cubrir(fondo, fctx, cuadros[frac > .5 && sig >= 0 ? sig : j]);
+      dibujado = clave;
     }
 
     const ajustar = () => {
@@ -63,7 +70,7 @@
       canvas.height = Math.round(canvas.clientHeight * dpr);
       if (fondo) { fondo.width = 160; fondo.height = Math.max(1, Math.round(160 * fondo.clientHeight / (fondo.clientWidth || 1))); }
       dibujado = -1;
-      dibujar(Math.round(actual), true);
+      dibujar(actual, true);
     };
 
     const progreso = () => {
@@ -84,7 +91,7 @@
       const objetivo = progreso() * (total - 1);
       actual += (objetivo - actual) * 0.2;
       if (Math.abs(objetivo - actual) < 0.05) actual = objetivo;
-      dibujar(Math.round(actual));
+      dibujar(actual);
       actualizarMomentos(actual / (total - 1));
       requestAnimationFrame(cuadro);
     };
@@ -130,10 +137,80 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ── Video de la tienda: se reproduce solo cuando está en pantalla ──── */
-  const vid = document.querySelector(".telefono video");
-  if (vid && !reducir) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }, { threshold: 0.3 }).observe(vid);
+  /* ── Sonido ambiente (audio del video de la tienda) ──────────────────── */
+  const audio = document.querySelector(".ambiente");
+  const vid = document.querySelector(".pantalla video");
+  const botonesSonido = [...document.querySelectorAll("[data-sonido]")];
+  const flotante = document.querySelector(".sonido");
+  let elegido = localStorage.getItem("ns-sonido"); // "si" | "no" | null
+  let enVista = false;
+
+  const pintarSonido = () => {
+    const on = audio && !audio.paused;
+    document.body.classList.toggle("sonando", on);
+    botonesSonido.forEach((b) => {
+      b.setAttribute("aria-label", on ? "Silenciar sonido" : "Activar sonido");
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const t = document.querySelector(".pantalla-sonido-texto");
+    if (t) t.textContent = on ? "Sonando · tocá para silenciar" : "Activá el sonido";
+    const f = document.querySelector(".sonido-texto");
+    if (f) f.textContent = on ? "Sonando" : "Sonido";
+  };
+
+  const fundir = (hasta, ms, fin) => {
+    clearInterval(audio._fundido);
+    const desde = audio.volume, t0 = Date.now();
+    audio._fundido = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      audio.volume = Math.max(0, Math.min(1, desde + (hasta - desde) * k));
+      if (k >= 1) { clearInterval(audio._fundido); fin && fin(); }
+    }, 40);
+  };
+
+  const prender = () => {
+    if (!audio || !audio.paused) return;
+    audio.volume = 0;
+    audio.play().then(() => { fundir(0.7, 1200); pintarSonido(); sincronizar(); }).catch(() => {});
+  };
+  const apagar = () => { if (audio && !audio.paused) fundir(0, 500, () => { audio.pause(); pintarSonido(); }); };
+
+  // El video de la tienda sigue al audio para que imagen y sonido coincidan
+  function sincronizar() {
+    if (!vid || !enVista) return;
+    if (audio && !audio.paused && Math.abs(vid.currentTime - audio.currentTime) > 0.25) {
+      try { vid.currentTime = audio.currentTime % (vid.duration || 18); } catch (e) {}
+    }
+    if (vid.paused) vid.play().catch(() => {});
+  }
+
+  if (audio) {
+    botonesSonido.forEach((b) => b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (audio.paused) { elegido = "si"; prender(); } else { elegido = "no"; apagar(); }
+      localStorage.setItem("ns-sonido", elegido);
+    }));
+    // Los navegadores piden un toque del usuario antes de sonar: arrancamos con el primero
+    const primerToque = () => {
+      if (elegido !== "no") prender();
+      removeEventListener("pointerdown", primerToque);
+      removeEventListener("keydown", primerToque);
+    };
+    addEventListener("pointerdown", primerToque);
+    addEventListener("keydown", primerToque);
+    if (elegido !== "no") audio.play().then(() => { audio.volume = 0; fundir(0.7, 1200); pintarSonido(); }).catch(() => {});
+    if (flotante && elegido === null) flotante.classList.add("sonido-aviso");
+    document.addEventListener("visibilitychange", () => { if (document.hidden && !audio.paused) audio.pause(), (audio.dataset.oculto = "1"); else if (!document.hidden && audio.dataset.oculto) { delete audio.dataset.oculto; prender(); } });
+    audio.addEventListener("play", pintarSonido);
+    audio.addEventListener("pause", pintarSonido);
+    setInterval(sincronizar, 1000);
+  }
+
+  if (vid) {
+    new IntersectionObserver(([e]) => {
+      enVista = e.isIntersecting;
+      if (enVista && !reducir) sincronizar(); else vid.pause();
+    }, { threshold: 0.25 }).observe(vid);
   }
 
   /* ── WhatsApp (solo si hay número cargado en config.js) ──────────────── */
