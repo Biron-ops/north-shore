@@ -343,3 +343,5 @@ strong { color: var(--tinta); }
   .pantalla { height: auto; width: 100%; max-width: 440px; justify-self: center; }
   .tienda-texto .foto--interior { display: none; }
 }
+.h1-sub { display: block; margin-top: .35em; font-size: .46em; letter-spacing: -.01em; color: var(--sol); }
+.momento h1 { text-transform: uppercase; letter-spacing: -.01em; }
