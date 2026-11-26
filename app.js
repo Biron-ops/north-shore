@@ -139,7 +139,7 @@
 
   /* ── Sonido ambiente (audio del video de la tienda) ──────────────────── */
   const audio = document.querySelector(".ambiente");
-  const vid = document.querySelector(".pantalla video");
+  const vid = document.querySelector(".pantalla--tienda video");
   const botonesSonido = [...document.querySelectorAll("[data-sonido]")];
   const flotante = document.querySelector(".sonido");
   let elegido = localStorage.getItem("ns-sonido"); // "si" | "no" | null
@@ -156,6 +156,8 @@
     if (t) t.textContent = on ? "Sonando · tocá para silenciar" : "Activá el sonido";
     const f = document.querySelector(".sonido-texto");
     if (f) f.textContent = on ? "Sonando" : "Sonido";
+    const h = document.querySelector(".boton-sonido-texto");
+    if (h) h.textContent = on ? "Música sonando" : "Activar música";
   };
 
   const fundir = (hasta, ms, fin) => {
@@ -191,13 +193,13 @@
       localStorage.setItem("ns-sonido", elegido);
     }));
     // Los navegadores piden un toque del usuario antes de sonar: arrancamos con el primero
-    const primerToque = () => {
+    const primerToque = (e) => {
+      if (e && e.target && e.target.closest && e.target.closest("[data-sonido]")) return;
       if (elegido !== "no") prender();
-      removeEventListener("pointerdown", primerToque);
-      removeEventListener("keydown", primerToque);
+      gestos.forEach((g) => removeEventListener(g, primerToque, true));
     };
-    addEventListener("pointerdown", primerToque);
-    addEventListener("keydown", primerToque);
+    const gestos = ["pointerdown", "touchend", "click", "keydown"];
+    gestos.forEach((g) => addEventListener(g, primerToque, true));
     if (elegido !== "no") audio.play().then(() => { audio.volume = 0; fundir(0.7, 1200); pintarSonido(); }).catch(() => {});
     if (flotante && elegido === null) flotante.classList.add("sonido-aviso");
     document.addEventListener("visibilitychange", () => { if (document.hidden && !audio.paused) audio.pause(), (audio.dataset.oculto = "1"); else if (!document.hidden && audio.dataset.oculto) { delete audio.dataset.oculto; prender(); } });
@@ -211,6 +213,12 @@
       enVista = e.isIntersecting;
       if (enVista && !reducir) sincronizar(); else vid.pause();
     }, { threshold: 0.25 }).observe(vid);
+  }
+
+  // Video de la escuela: corre solo cuando está en pantalla
+  const vidEscuela = document.querySelector(".pantalla:not(.pantalla--tienda) video");
+  if (vidEscuela && !reducir) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) vidEscuela.play().catch(() => {}); else vidEscuela.pause(); }, { threshold: 0.25 }).observe(vidEscuela);
   }
 
   /* ── WhatsApp (solo si hay número cargado en config.js) ──────────────── */

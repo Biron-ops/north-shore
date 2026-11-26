@@ -7,13 +7,14 @@
   <meta name="description" content="Clases de surf para todas las edades en Villa Gesell. 1 h 30 con equipo completo e instructores certificados. Cursos de iniciación de 3 días. Tu hogar de mar.">
   <meta property="og:title" content="NORTH SHORE · Escuela de Surf en Villa Gesell">
   <meta property="og:description" content="Una familia distinta cada verano. Aprendemos a surfear y a cuidar el mar.">
-  <meta property="og:image" content="assets/img/familia.webp">
+  <meta property="og:image" content="assets/img/portada-m.webp">
   <meta name="theme-color" content="#0b3b52">
   <link rel="icon" href="assets/icono.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat+Brush&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/v2/f_0001.webp">
+  <link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -35,33 +36,26 @@
 <main>
 
   <!-- APERTURA: el video avanza con el scroll -->
-  <section id="inicio" class="cine" style="--altura: 460vh">
-    <div class="cine-palco">
-      <canvas class="cine-fondo" aria-hidden="true"></canvas>
-      <canvas class="cine-canvas" aria-hidden="true"></canvas>
-      <div class="cine-vineta"></div>
-
-      <div class="momento" data-de="0" data-ate="0.3">
-        <div class="painel painel--vidrio">
-          <h1>Bienvenidos a <em>North Shore</em> <span class="h1-sub">Escuela de Surf en Villa Gesell</span></h1>
-          <p class="apoyo">Tu hogar de mar. No somos una escuelita de surf más.</p>
+  <section id="inicio" class="portada">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/portada-m.webp">
+      <img class="portada-foto" src="assets/img/portada.webp" alt="La familia de North Shore: alumnos e instructores saludando frente a la escuela de surf" width="2400" height="2400" fetchpriority="high">
+    </picture>
+    <div class="portada-vineta" aria-hidden="true"></div>
+    <div class="portada-contenido">
+      <div class="painel painel--vidrio portada-panel">
+        <h1>Bienvenidos a <em>North Shore</em> <span class="h1-sub">Escuela de Surf en Villa Gesell</span></h1>
+        <p class="apoyo">Tu hogar de mar. Una familia distinta cada verano: aprendemos a surfear y a cuidar el mar.</p>
+        <div class="portada-acciones">
+          <a href="#clases" class="boton boton--sol">Ver clases</a>
+          <button type="button" class="boton boton--vidrio" data-sonido aria-label="Activar sonido">
+            <span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="boton-sonido-texto">Activar música</span>
+          </button>
         </div>
       </div>
-      <div class="momento momento--derecha" data-de="0.36" data-ate="0.66">
-        <div class="painel painel--vidrio">
-          <p class="destaque">Una familia distinta cada verano.</p>
-          <p class="apoyo">Y muchos que vuelven, porque acá se sienten en casa.</p>
-        </div>
-      </div>
-      <div class="momento" data-de="0.72" data-ate="1">
-        <div class="painel painel--vidrio">
-          <p class="destaque">Aprendemos a surfear. Y a cuidar el mar.</p>
-          <a href="#clases" class="boton">Ver clases</a>
-        </div>
-      </div>
-
-      <div class="cine-pista" aria-hidden="true"><span></span>scroll</div>
     </div>
+    <a href="#nosotros" class="cine-pista" aria-label="Bajar"><span></span>scroll</a>
   </section>
 
   <svg class="ola ola--arena" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120 34 240 50 360 38S600 40 720 34s240 16 360 34 240 22 360 0v54H0Z"/></svg>
@@ -77,7 +71,7 @@
         <div class="franjas" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <div class="collage revelar">
-        <figure class="foto foto--grande"><img src="assets/img/familia.webp" alt="Alumnos e instructores de North Shore saludando frente a la escuela" loading="lazy" width="1024" height="1024"></figure>
+        <figure class="foto foto--grande"><img src="assets/img/saliendo.webp" alt="Alumnos e instructores bajando de la escuela hacia la playa" loading="lazy" width="1024" height="1024"></figure>
         <figure class="foto foto--chica"><img src="assets/img/cartel-mosaico.webp" alt="Cartel en mosaico de North Shore junto a las tablas" loading="lazy" width="1024" height="1024"></figure>
         <span class="garabato">la familia del verano ✌</span>
       </div>
@@ -162,32 +156,39 @@
       <figure class="foto revelar"><img src="assets/img/aereo-chica.webp" alt="Alumna haciendo una maniobra en la ola" loading="lazy" width="1125" height="1273"></figure>
       <figure class="foto revelar"><img src="assets/img/caminando.webp" alt="Dos surfistas caminando con sus tablas por la arena" loading="lazy" width="1024" height="1024"></figure>
       <figure class="foto revelar"><img src="assets/img/choque-manos.webp" alt="Dos alumnas chocando las manos al salir del agua" loading="lazy" width="1124" height="1357"></figure>
-      <figure class="foto revelar"><img src="assets/img/saliendo.webp" alt="Grupo bajando de la escuela de surf hacia la playa" loading="lazy" width="1024" height="1024"></figure>
     </div>
   </section>
 
   <svg class="ola ola--oceano" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c160-40 300-50 440-26s260 48 400 40 240-50 380-56 160 14 220 26v66H0Z"/></svg>
 
-  <!-- TIENDA -->
+  <!-- TIENDA + VIDEOS -->
   <section id="tienda" class="seccion seccion--oceano seccion--tienda">
     <div class="tienda-fondo" aria-hidden="true"></div>
     <div class="tienda-grilla">
-      <div class="tienda-texto">
-        <div class="painel painel--oscuro revelar">
-          <span class="rotulo">06 · Surf shop</span>
-          <h2>También nos encontrás en <em>North.Shore Store</em></h2>
-          <p>Surf shop unisex en Villa Gesell. Leashes, grips, quillas y todo lo que necesitás para tu próxima sesión, en el mismo lugar donde aprendés.</p>
-          <a class="boton boton--sol" href="https://www.instagram.com/north.shorestore/" target="_blank" rel="noopener">Ver la tienda en Instagram</a>
-        </div>
-        <figure class="foto foto--interior revelar"><img src="assets/img/interior.webp" alt="Interior de la escuela con tablas, trajes y vista al mar" loading="lazy" width="1024" height="1024"></figure>
+      <div class="painel painel--oscuro revelar">
+        <span class="rotulo">06 · Surf shop</span>
+        <h2>También nos encontrás en <em>North.Shore Store</em></h2>
+        <p>Surf shop unisex en Villa Gesell. Leashes, grips, quillas y todo lo que necesitás para tu próxima sesión, en el mismo lugar donde aprendés.</p>
+        <a class="boton boton--sol" href="https://www.instagram.com/north.shorestore/" target="_blank" rel="noopener">Ver la tienda en Instagram</a>
       </div>
-      <div class="pantalla revelar">
+      <figure class="foto foto--interior revelar"><img src="assets/img/interior.webp" alt="Interior de la escuela con tablas, trajes y vista al mar" loading="lazy" width="1024" height="1024"></figure>
+    </div>
+
+    <div class="pantallas">
+      <figure class="pantalla revelar">
+        <video src="assets/video/escuela.mp4" poster="assets/video/escuela.webp" muted loop playsinline preload="metadata" aria-label="Un día en la escuela North Shore"></video>
+        <figcaption>La escuela</figcaption>
+      </figure>
+      <figure class="pantalla pantalla--tienda revelar">
         <video src="assets/video/tienda.mp4" poster="assets/video/tienda.webp" muted loop playsinline preload="metadata" aria-label="Recorrido por la tienda North Shore"></video>
-        <button type="button" class="pantalla-sonido" data-sonido aria-label="Activar sonido">
-          <span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="pantalla-sonido-texto">Activá el sonido</span>
-        </button>
-      </div>
+        <figcaption>La tienda</figcaption>
+      </figure>
+    </div>
+    <div class="pantallas-sonido">
+      <button type="button" class="pantalla-sonido" data-sonido aria-label="Activar sonido">
+        <span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="pantalla-sonido-texto">Activá el sonido</span>
+      </button>
     </div>
   </section>
 
