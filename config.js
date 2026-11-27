@@ -5,7 +5,7 @@ window.SITE = {
   // Ejemplo Argentina celular: 5492255123456 (54 + 9 + característica sin 0 + número sin 15).
   // Mientras esté vacío, los botones de WhatsApp se ocultan y se usa Instagram.
   whatsapp: {
-    numero: "",
+    numero: "5492255629405",
     mensagem: "¡Hola North Shore! Quiero info sobre las clases de surf en Villa Gesell 🌊",
   },
 

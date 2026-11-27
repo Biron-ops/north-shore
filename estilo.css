@@ -465,3 +465,12 @@ strong { color: var(--tinta); }
   .seccion--contacto::before { display: none; }
   .seccion--contacto .painel--contacto { margin-left: 0; }
 }
+
+/* ── Escuelita (2 videos) y tienda (su propio video) ────────────────── */
+.seccion--escuela { display: grid; justify-items: center; padding-bottom: clamp(40px, 6vh, 70px); }
+.seccion--escuela .pantallas { margin-top: clamp(36px, 6vh, 60px); }
+.seccion--tienda { padding-top: clamp(50px, 8vh, 90px); }
+.tienda-grilla .pantalla--tienda { justify-self: center; height: min(78vh, 760px); aspect-ratio: 720 / 1200; transform: rotate(2.5deg); }
+@media (max-width: 860px) {
+  .tienda-grilla .pantalla--tienda { height: auto; width: min(100%, 380px); transform: rotate(1.5deg); }
+}

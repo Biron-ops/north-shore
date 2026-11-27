@@ -137,9 +137,9 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ── Sonido ambiente (audio del video de la tienda) ──────────────────── */
+  /* ── Sonido ambiente (audio del video de la escuelita "En la playa") ─── */
   const audio = document.querySelector(".ambiente");
-  const vid = document.querySelector(".pantalla--tienda video");
+  const vid = document.querySelector(".pantalla--musica video");
   const botonesSonido = [...document.querySelectorAll("[data-sonido]")];
   const flotante = document.querySelector(".sonido");
   let elegido = localStorage.getItem("ns-sonido"); // "si" | "no" | null
@@ -215,10 +215,11 @@
     }, { threshold: 0.25 }).observe(vid);
   }
 
-  // Video de la escuela: corre solo cuando está en pantalla
-  const vidEscuela = document.querySelector(".pantalla:not(.pantalla--tienda) video");
-  if (vidEscuela && !reducir) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) vidEscuela.play().catch(() => {}); else vidEscuela.pause(); }, { threshold: 0.25 }).observe(vidEscuela);
+  // Los demás videos (escuelita y tienda): corren solo cuando están en pantalla
+  if (!reducir) {
+    document.querySelectorAll(".pantalla:not(.pantalla--musica) video").forEach((v) => {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 }).observe(v);
+    });
   }
 
   /* ── WhatsApp (solo si hay número cargado en config.js) ──────────────── */
