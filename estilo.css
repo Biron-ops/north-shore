@@ -483,3 +483,18 @@ strong { color: var(--tinta); }
   box-shadow: 0 30px 60px -30px rgb(11 59 82 / .35);
 }
 .seccion--contacto .painel--contacto p { color: var(--tinta); }
+
+/* Contacto: cartel 100% transparente sobre la foto */
+.seccion--contacto .painel--contacto {
+  background: transparent; border: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@media (min-width: 861px) {
+  .seccion--contacto::before {
+    background: radial-gradient(ellipse 55% 70% at 22% 55%, rgb(7 31 44 / .7), rgb(7 31 44 / .4) 55%, transparent 80%);
+  }
+  .seccion--contacto .painel--contacto h2 { color: #fff; text-shadow: 0 3px 24px rgb(0 0 0 / .45); }
+  .seccion--contacto .painel--contacto p { color: #fff; text-shadow: 0 2px 12px rgb(0 0 0 / .6); }
+  .seccion--contacto .painel--contacto .rotulo { color: var(--sol); text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+}
+.contacto-fondo { z-index: -2; }
